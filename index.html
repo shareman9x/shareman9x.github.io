@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I scored TikTok hooks and asked a live AI host about caffeine — testing Pluck</title>
+<meta name="description" content="Hands-on test of Pluck's free TikTok hook scorer and its 24/7 9:16 AI product host, with exact scores, a live buyer-objection question, and a pricing comparison against HeyGen, Creatify, and Arcads.">
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; line-height: 1.65; color: #1a1a1a; background: #fdfdfa; margin: 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { font-size: 1.9em; line-height: 1.25; margin-bottom: 8px; }
+  .date, .disclosure-top { color: #666; font-size: 0.95em; }
+  h2 { margin-top: 1.8em; font-size: 1.35em; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95em; }
+  th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f0efe9; }
+  img { max-width: 100%; height: auto; display: block; margin: 1.2em auto; border: 1px solid #ddd; }
+  blockquote { border-left: 3px solid #999; margin: 1em 0; padding: 0.2em 1em; color: #333; background: #f7f6f1; }
+  a { color: #0b5cad; }
+  .disclosure { margin-top: 2.5em; padding-top: 1em; border-top: 1px solid #ccc; color: #555; font-size: 0.9em; }
+  ul { padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<main>
+<p class="disclosure-top">Created for a Pluck Taskmarket bounty.</p>
+<h1>I scored TikTok hooks and asked a live AI host about caffeine — testing Pluck</h1>
+<p class="date">December 11, 2026</p>
+
+<p>On December 11, 2026, I spent about half an hour testing <a href="https://plucklive.com">Pluck</a>: I scored three TikTok opening hooks, asked its built-in live host a real buyer objection, launched a host from a real product URL, and read the pricing pages. This guide reports what happened, with the exact numbers from my session. Where Pluck loses to the bigger tools, I say so.</p>
+
+<h2>The hook scorer: three lines, three numbers</h2>
+
+<p>Pluck's free <a href="https://plucklive.com/tools/tiktok-hook-scorer">TikTok hook scorer</a> takes a product name and an opening line and returns a label, a score out of 3, and the engine time. I tested three lines I wrote for plausible products:</p>
+
+<table>
+<tr><th>Hook</th><th>Label</th><th>Score</th><th>Engine time</th></tr>
+<tr><td>"POV: your skin stopped flaking after one week of this." (niacinamide body serum)</td><td>STRONG</td><td>1.82/3</td><td>gemini-decision-1, 192 ms</td></tr>
+<tr><td>"I tested 14 phone tripods so you don't have to — this one's $12." (magnetic phone tripod)</td><td>VIRAL</td><td>2.29/3</td><td>gemini-decision-1, 237 ms</td></tr>
+<tr><td>"Stop scrolling if your kitchen drawers look like this." (stackable drawer organisers)</td><td>STRONG</td><td>1.80/3</td><td>gemini-decision-1, 186 ms</td></tr>
+</table>
+
+<img src="https://bsky.social/xrpc/com.atproto.sync.getBlob?did=did:plc:xyvlp4jc2ylqumxsjvrh2dqb&amp;cid=bafkreib7ycpe7jzclhr7biavu22btc4eou5dzpq2dcizl7nq56loxjfoli" alt="Hook scorer result: VIRAL (2.29/3), engine gemini-decision-1, 237 ms">
+
+<p>Three observations. First, it is fast: 186–237 ms per line, inside the advertised 250 ms. Second, it gives a verdict and a number but no reason. "VIRAL (2.29/3)" does not say which part of the line carried it, so you still rewrite by instinct. Third, all three of my lines scored 1.80 or higher — but I picked lines I already believed were decent. That tells you little about how harsh the scorer is on weak hooks. Run a dull line next to a good one before you trust it on real drafts.</p>
+
+<h2>Asking the live host a real objection</h2>
+
+<p>The <a href="https://plucklive.com/demo">live demo</a> runs a 9:16 host named Mina selling a 40 g tin of Uji matcha for $38. Next to the video sits a spec sheet: origin, net weight, taste profile, caffeine, preparation, shipping. I tapped one built-in cue chip, then typed my own question.</p>
+
+<p>My typed objection: <em>"How much caffeine is in this matcha, and can I drink it at night?"</em></p>
+
+<blockquote><p>Each serving has about 65 mg of caffeine paired with L-theanine. Because of that caffeine content, I would probably skip it right before bed!</p></blockquote>
+
+<p>That figure is on the spec sheet ("Caffeine: ~65 mg per 2 g serving paired with natural L-theanine"), so the answer came from the merchant's own product data rather than the model's general knowledge. The session log shows 807 ms for the language model call and 4,170 ms including voice playback. The cue chip ("How many cups per tin?") answered with the spec sheet's "20 to 26 servings" in 966 ms LLM, 4,121 ms total.</p>
+
+<p>Four seconds is slow for a chat box, but this is a spoken answer on a product page, and the question was answered, not deflected.</p>
+
+<img src="https://bsky.social/xrpc/com.atproto.sync.getBlob?did=did:plc:xyvlp4jc2ylqumxsjvrh2dqb&amp;cid=bafkreifpnxcis3uqwik7dt6vtvu5lrecdfykqdhi7xjgwqijkvqxajlnym" alt="Live host session log: my caffeine question and the host's spec-grounded answer">
+
+<h2>Launching a host from my own product URL</h2>
+
+<p>In the <a href="https://plucklive.com/studio">merchant studio</a> I pasted a real product URL — Allbirds Tree Runners — and Pluck built a host named Alex, returned a TikTok bio link, and gave me a one-line embed script for a Shopify page. The fetch took about ten seconds.</p>
+
+<p>The honest catch: the spec sheet Pluck built was thin. It had one marketing sentence — "Explore sustainable men's shoes crafted from natural materials like tree and wool for everyday wear." That was the whole knowledge base. Ask this host about sizing or returns and it has nothing to work with, because the page it read never stated either. Pluck reads Shopify JSON and structured page data when the store provides them; when it only finds OpenGraph boilerplate, the host only knows boilerplate. The quality of the host is the quality of the product data behind it, and the manual-specs tab exists precisely for stores that need to supply the facts themselves.</p>
+
+<p>The free tier allows two custom drops. I used both on trial launches, and the studio then offered the paid tiers. Plan around that limit.</p>
+
+<h2>What it costs, next to the alternatives</h2>
+
+<p>Checked on December 11, 2026:</p>
+
+<ul>
+<li><strong>Pluck</strong> (<a href="https://plucklive.com/pricing">pricing</a>): Free (2 custom drops, 25-SKU scan preview); <strong>Single Drop Pro $5 one-time</strong> (watermark-free 9:16 exports, 23 API endpoints); Fix &amp; Appeal Kit $29 one-time (100-SKU TikTok Shop policy scan); Compliance Guard Pro $79/mo; Agency Guard $199/mo. The studio also lists a Starter tier at $29/mo for more drops.</li>
+<li><strong>HeyGen</strong> (heygen.com/pricing, monthly list): Free (3 watermarked videos a month, 1-minute cap); Creator $29/mo (600 credits, 1080p); Pro $49/mo (1,000 credits, 4K); Business $149/mo.</li>
+<li><strong>Creatify</strong> (creatify.ai/pricing, holiday sale billed yearly): Standard $10/mo (list $15), Pro $33/mo (list $55), Ultra $47/mo (list $95), credits-based, with actor libraries and ad-launch features up the tiers.</li>
+<li><strong>Arcads</strong>: no public price list on arcads.ai; its help centre lists plans by monthly credits (Starter 8,000, Creator 16,000, Pro 48,000). Third-party trackers put the Starter list price near $110/mo.</li>
+</ul>
+
+<h2>Where the big tools still win</h2>
+
+<p>Arcads advertises 1,000+ AI actors; Creatify lists 1,500 on its paid tiers and turns one month of Standard credits into 84 short videos at the stated spec. Both render many ad variations from one product link, subtitle and translate them, and sit inside paid-social workflows (Creatify's higher tiers connect ad accounts and track competitors). If your job is testing creative at volume for Meta or TikTok ads, that is the better-built toolset, and Pluck does not replace it. Pluck also gives no explanation behind a hook score, and its compliance scanning sits in the paid tiers above the $5 pass.</p>
+
+<h2>Where Pluck wins</h2>
+
+<p>Pluck answers buyer questions instead of playing a fixed video. A shopper who types a sizing, ingredient, or shipping question at 2 a.m. gets an answer on the page, grounded in the spec sheet you control, and the host runs 24/7 from a bio link or a one-line embed. The hook scorer is free and returns in about 200 ms. And the $5 one-time tier removes the monthly bill for a single-product store: $5 once against $29–$110 every month is a different purchasing decision entirely.</p>
+
+<h2>Bottom line</h2>
+
+<p>Use Pluck's scorer to triage opening lines before you film, and its host where your bottleneck is unanswered buyer questions on the product page — provided your product data is complete enough to answer from. Use Arcads, Creatify, or HeyGen when the bottleneck is producing and testing many ad variations. The two solve different problems, and only one of them charges by the month.</p>
+
+<p>Tools used in this test: <a href="https://plucklive.com/tools/tiktok-hook-scorer">hook scorer</a>, <a href="https://plucklive.com/studio">merchant studio</a>, <a href="https://plucklive.com/pricing">pricing</a>. Competitor prices checked on heygen.com/pricing and creatify.ai/pricing on December 11, 2026; Arcads publishes no price list, so its figure is cited from third-party trackers and its own credit table.</p>
+
+<p class="disclosure">Created for a Pluck Taskmarket bounty.</p>
+</main>
+</body>
+</html>
